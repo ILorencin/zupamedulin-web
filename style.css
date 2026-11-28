@@ -403,6 +403,13 @@ a:hover {
   max-width: 30rem;
 }
 
+.blagoslov .blagoslov__napomena {
+  margin: -0.5rem 0 1.5rem;
+  padding-left: 0.9rem;
+  border-left: 3px solid var(--oker);
+  font-weight: 600;
+}
+
 .poveznica {
   display: inline-block;
   margin-top: 1.5rem;
