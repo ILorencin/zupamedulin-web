@@ -318,6 +318,61 @@ a:hover {
   font-weight: 600;
 }
 
+/* Riječ Božja za danas */
+
+.citanja {
+  background: var(--skriljevac);
+  color: #fff;
+  padding-block: 4rem;
+}
+
+.citanja .omotac {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem 4rem;
+  align-items: end;
+}
+
+.citanja h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.1;
+}
+
+.citanja__datum {
+  margin: 0.5rem 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--oker-svijetli);
+}
+
+.citanja p {
+  max-width: 32rem;
+}
+
+.citanja .omotac > div:last-child p {
+  margin: 0 0 1.5rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.gumb {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  background: var(--oker);
+  color: var(--noc);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.gumb:hover {
+  background: var(--oker-svijetli);
+  color: var(--noc);
+}
+
 /* Župni ured */
 
 .ured {
@@ -379,6 +434,7 @@ a:hover {
 
 @media (max-width: 860px) {
   .najava .omotac,
+  .citanja .omotac,
   .raspored,
   .ured__mreza {
     grid-template-columns: 1fr;

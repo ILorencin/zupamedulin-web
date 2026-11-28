@@ -22,6 +22,7 @@
         <ul>
           <li><a href="#mise">Mise</a></li>
           <li><a href="#vjeronauk">Vjeronauk</a></li>
+          <li><a href="#citanja">Čitanja</a></li>
           <li><a href="#ured">Župni ured</a></li>
         </ul>
       </div>
@@ -124,6 +125,25 @@
         </div>
       </section>
 
+      <section class="citanja" id="citanja">
+        <div class="omotac">
+          <div>
+            <h2>Riječ Božja za danas</h2>
+            <p class="citanja__datum" id="danasnji-datum">Današnja misna čitanja</p>
+          </div>
+          <div>
+            <p>
+              Prvo čitanje, otpjevni psalam i evanđelje za svaki dan, s mišlju iz
+              evanđelja i bojom liturgijskog ruha, donosi Hrvatski institut za
+              liturgijski pastoral.
+            </p>
+            <a class="gumb" href="https://hilp.hr/liturgija-dana/" target="_blank" rel="noopener"
+              >Pročitaj današnja čitanja</a
+            >
+          </div>
+        </div>
+      </section>
+
       <section class="odjeljak ured" id="ured">
         <div class="omotac">
           <h2>Župni ured</h2>
@@ -159,6 +179,14 @@
     </footer>
 
     <script>
+      // Današnji datum za odjeljak s čitanjima, npr. "subota, 28. studenoga 2026."
+      var datum = document.getElementById("danasnji-datum");
+      if (datum) {
+        datum.textContent = new Date().toLocaleDateString("hr-HR", {
+          weekday: "long", day: "numeric", month: "long", year: "numeric"
+        });
+      }
+
       // Najave s atributom data-vrijedi-do nestaju same nakon tog datuma.
       document.querySelectorAll("[data-vrijedi-do]").forEach(function (el) {
         var kraj = new Date(el.getAttribute("data-vrijedi-do") + "T23:59:59");
