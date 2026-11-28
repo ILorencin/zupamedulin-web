@@ -347,6 +347,13 @@ a:hover {
   line-height: 1.7;
 }
 
+.tekst .tekst__izvor {
+  margin-top: 1.75rem;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--tinta-blaga);
+}
+
 figure {
   margin: 0;
 }
