@@ -254,6 +254,92 @@ a:hover {
   color: rgba(255, 255, 255, 0.6);
 }
 
+/* Božićne mise */
+
+.bozic {
+  background: #fff;
+  padding-block: 4.5rem;
+  border-bottom: 1px solid var(--crta);
+}
+
+.bozic .omotac {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 2.5rem 4rem;
+  align-items: start;
+}
+
+.bozic h2 {
+  margin: 0 0 1rem;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.1;
+  color: #7a2f2a;
+}
+
+.bozic__uvod p {
+  margin: 0;
+  max-width: 24rem;
+  color: var(--tinta-blaga);
+}
+
+.bozic__popis {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid #7a2f2a;
+}
+
+.bozic__popis li {
+  display: grid;
+  grid-template-columns: 11rem 1fr auto;
+  gap: 0.25rem 1.5rem;
+  align-items: baseline;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--crta);
+}
+
+.bozic__popis p {
+  margin: 0;
+}
+
+.bozic__datum {
+  color: var(--tinta-blaga);
+  font-variant-numeric: tabular-nums;
+}
+
+.bozic__slavlje {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.3rem;
+  line-height: 1.25;
+  color: var(--noc);
+}
+
+.bozic__sat {
+  font-weight: 600;
+  white-space: nowrap;
+  text-align: right;
+}
+
+@media (max-width: 860px) {
+  .bozic .omotac {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .bozic__popis li {
+    grid-template-columns: 1fr auto;
+  }
+
+  .bozic__datum {
+    grid-column: 1 / -1;
+    font-size: 0.95rem;
+  }
+}
+
 /* Raspored */
 
 .odjeljak {
