@@ -12,6 +12,10 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Source+Sans+3:wght@400;600&display=swap"
     />
+    <link rel="alternate" hreflang="hr" href="https://zupamedulin.org/" />
+    <link rel="alternate" hreflang="en" href="https://zupamedulin.org/en.html" />
+    <link rel="alternate" hreflang="it" href="https://zupamedulin.org/it.html" />
+    <link rel="alternate" hreflang="de" href="https://zupamedulin.org/de.html" />
     <link rel="stylesheet" href="style.css" />
   </head>
 
@@ -19,12 +23,18 @@
     <nav class="nav" aria-label="Glavna navigacija">
       <div class="omotac">
         <a class="nav__ime" href="#">Sveta Agneza</a>
-        <ul>
+        <ul class="nav__izbornik">
           <li><a href="#mise">Mise</a></li>
           <li><a href="#o-zupi">O župi</a></li>
           <li><a href="#sveta-agneza">Sveta Agneza</a></li>
           <li><a href="#citanja">Čitanja</a></li>
           <li><a href="#ured">Župni ured</a></li>
+        </ul>
+        <ul class="jezici" aria-label="Jezik">
+          <li><a href="index.html" hreflang="hr" lang="hr" aria-current="page">HR</a></li>
+          <li><a href="en.html" hreflang="en" lang="en">EN</a></li>
+          <li><a href="it.html" hreflang="it" lang="it">IT</a></li>
+          <li><a href="de.html" hreflang="de" lang="de">DE</a></li>
         </ul>
       </div>
     </nav>
@@ -399,7 +409,7 @@
                 Prvo čitanje, otpjevni psalam i evanđelje, s mišlju iz evanđelja i
                 bojom liturgijskog ruha.
               </p>
-              <a class="gumb" href="https://hilp.hr/liturgija-dana/" target="_blank" rel="noopener"
+              <a class="gumb" id="poveznica-citanja" href="https://hilp.hr/liturgija-dana/" target="_blank" rel="noopener"
                 >Pročitaj današnja čitanja</a
               >
             </div>
@@ -409,7 +419,7 @@
                 Molitva Crkve kroz dan: služba čitanja, jutarnja, dnevna i večernja
                 molitva te povečerje.
               </p>
-              <a class="gumb gumb--obrub" href="https://hilp.hr/casoslov/danas/" target="_blank" rel="noopener"
+              <a class="gumb gumb--obrub" id="poveznica-casoslov" href="https://hilp.hr/casoslov/danas/" target="_blank" rel="noopener"
                 >Moli današnji časoslov</a
               >
             </div>
