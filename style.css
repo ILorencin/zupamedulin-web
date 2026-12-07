@@ -410,68 +410,134 @@ a:hover {
   font-weight: 600;
 }
 
-.raspored-blagoslova {
-  margin-top: 2.25rem;
-}
-
-.raspored-blagoslova h4 {
-  margin: 0 0 0.75rem;
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: 1.35rem;
-  color: var(--skriljevac);
-}
-
-.raspored-blagoslova table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.raspored-blagoslova th {
-  padding: 0 0 0.4rem;
-  text-align: left;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--tinta-blaga);
-  border-bottom: 2px solid var(--oker);
-}
-
-.raspored-blagoslova td {
-  padding: 0.55rem 0;
-  border-bottom: 1px solid var(--crta);
-  vertical-align: top;
-}
-
-.raspored-blagoslova td:first-child {
-  width: 11rem;
-  padding-right: 1rem;
-  color: var(--tinta-blaga);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.raspored-blagoslova td:last-child {
-  font-weight: 600;
-}
-
-.raspored-blagoslova tr.prosao td {
-  opacity: 0.45;
-}
-
-.raspored-blagoslova tr.prosao td:last-child {
-  font-weight: 400;
-}
-
-@media (max-width: 560px) {
-  .raspored-blagoslova td:first-child {
-    width: auto;
-  }
-}
-
 .poveznica {
   display: inline-block;
   margin-top: 1.5rem;
   font-weight: 600;
+}
+
+/* Raspored blagoslova kuća */
+
+.bl-raspored {
+  margin-top: 4rem;
+  padding: 2.5rem;
+  background: #fff;
+  border: 1px solid var(--crta);
+  border-radius: 6px;
+}
+
+.bl-raspored__uvod {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 2rem;
+  margin-bottom: 1.75rem;
+}
+
+.bl-raspored h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  line-height: 1.15;
+  color: var(--noc);
+}
+
+.bl-raspored__uvod p {
+  margin: 0;
+  color: var(--tinta-blaga);
+}
+
+.bl-popis {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bl-popis li {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.85rem;
+  border-radius: 6px;
+  background: var(--zbuka);
+}
+
+.bl-popis p {
+  margin: 0;
+}
+
+.bl-datum {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 4.25rem;
+  height: 4.25rem;
+  border-radius: 5px;
+  background: var(--noc);
+  color: #fff;
+  line-height: 1;
+}
+
+.bl-broj {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.9rem;
+}
+
+.bl-mj {
+  margin-top: 0.2rem;
+  font-size: 0.72rem;
+  color: var(--oker-svijetli);
+}
+
+.bl-dan {
+  font-size: 0.9rem;
+  color: var(--tinta-blaga);
+}
+
+.bl-mjesta {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1.2;
+  color: var(--noc);
+}
+
+.bl-oznaka {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #8a6420;
+}
+
+.bl-popis li.sljedeci {
+  background: #fbf3df;
+  box-shadow: inset 0 0 0 2px var(--oker);
+}
+
+.bl-popis li.sljedeci .bl-datum {
+  background: var(--oker);
+  color: var(--noc);
+}
+
+.bl-popis li.sljedeci .bl-mj {
+  color: var(--noc);
+}
+
+.bl-popis li.prosao {
+  opacity: 0.45;
+}
+
+@media (max-width: 560px) {
+  .bl-raspored {
+    padding: 1.5rem 1.1rem;
+  }
 }
 
 /* Dulji tekstovi: o župi i sveta Agneza */
