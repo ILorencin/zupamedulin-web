@@ -168,6 +168,64 @@
                 rel="noopener"
                 >Prijava za blagoslov obitelji</a
               >
+
+              <div class="raspored-blagoslova" data-vrijedi-do="2026-12-28">
+                <h4>Raspored blagoslova kuća u Medulinu</h4>
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Dan</th>
+                      <th scope="col">Područje</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                  <tr data-dan="2026-12-09">
+                    <td>srijeda, 9.12.</td>
+                    <td>Ližnjanska cesta, Šaraje, Rov</td>
+                  </tr>
+                  <tr data-dan="2026-12-10">
+                    <td>četvrtak, 10.12.</td>
+                    <td>Vrčevan, Katikulić</td>
+                  </tr>
+                  <tr data-dan="2026-12-11">
+                    <td>petak, 11.12.</td>
+                    <td>Regi, Ribarska ulica, Sad</td>
+                  </tr>
+                  <tr data-dan="2026-12-14">
+                    <td>ponedjeljak, 14.12.</td>
+                    <td>Fucane, Osipovica</td>
+                  </tr>
+                  <tr data-dan="2026-12-15">
+                    <td>utorak, 15.12.</td>
+                    <td>Livadice</td>
+                  </tr>
+                  <tr data-dan="2026-12-16">
+                    <td>srijeda, 16.12.</td>
+                    <td>Kapovica</td>
+                  </tr>
+                  <tr data-dan="2026-12-17">
+                    <td>četvrtak, 17.12.</td>
+                    <td>Biškupije</td>
+                  </tr>
+                  <tr data-dan="2026-12-18">
+                    <td>petak, 18.12.</td>
+                    <td>Brajdine</td>
+                  </tr>
+                  <tr data-dan="2026-12-21">
+                    <td>ponedjeljak, 21.12.</td>
+                    <td>Burle, Pošesi</td>
+                  </tr>
+                  <tr data-dan="2026-12-22">
+                    <td>utorak, 22.12.</td>
+                    <td>Centar</td>
+                  </tr>
+                  <tr data-dan="2026-12-28">
+                    <td>ponedjeljak, 28.12.</td>
+                    <td>Munida</td>
+                  </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </div>
@@ -364,6 +422,12 @@
           weekday: "long", day: "numeric", month: "long", year: "numeric"
         });
       }
+
+      // Dani blagoslova koji su prošli prikazuju se prigušeno.
+      var danas = new Date(); danas.setHours(0, 0, 0, 0);
+      document.querySelectorAll("tr[data-dan]").forEach(function (tr) {
+        if (new Date(tr.getAttribute("data-dan") + "T00:00:00") < danas) tr.classList.add("prosao");
+      });
 
       // Najave s atributom data-vrijedi-do nestaju same nakon tog datuma.
       document.querySelectorAll("[data-vrijedi-do]").forEach(function (el) {
