@@ -113,6 +113,7 @@ T = [
      "<p>Masses from Christmas Eve to New Year's Day in the parish church of St Agnes.</p>",
      "<p>Le Sante Messe dalla Vigilia di Natale a Capodanno nella chiesa parrocchiale di Sant'Agnese.</p>",
      "<p>Heilige Messen von Heiligabend bis Neujahr in der Pfarrkirche St. Agnes.</p>"),
+    ("<h3>Božićna ispovijed</h3>", "<h3>Christmas confessions</h3>", "<h3>Confessioni di Natale</h3>", "<h3>Beichtgelegenheit vor Weihnachten</h3>"),
     ("Badnjak, misa polnoćka", "Christmas Eve, Midnight Mass", "Vigilia di Natale, Messa della notte", "Heiliger Abend, Christmette"),
     ("Božić, Rođenje Gospodinovo", "Christmas Day, the Nativity of the Lord", "Natale del Signore", "Weihnachten, Geburt des Herrn"),
     ("Sveti Stjepan, prvomučenik", "St Stephen, the first martyr", "Santo Stefano, primo martire", "Hl. Stephanus, erster Märtyrer"),
