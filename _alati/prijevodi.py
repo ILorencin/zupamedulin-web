@@ -83,30 +83,6 @@ T = [
     # naslov
     ("<h1>Župa Svete Agneze</h1>", "<h1>Parish of St Agnes</h1>", "<h1>Parrocchia di Sant'Agnese</h1>", "<h1>Pfarrei St. Agnes</h1>"),
 
-    # zornice
-    ("<h2>Mise zornice</h2>", "<h2>Rorate Masses</h2>", "<h2>Messe dell'aurora</h2>", "<h2>Rorate-Messen</h2>"),
-    ("""              U adventu slavimo zornice, rane jutarnje mise prije svitanja.
-              Poslije svete mise družimo se uz čaj i kavu.""",
-     """              During Advent we celebrate Rorate Masses, early morning Masses
-              before dawn. After Mass you are welcome to stay for tea and coffee.""",
-     """              In Avvento celebriamo le Messe dell'aurora (Rorate), all'alba,
-              prima del sorgere del sole. Dopo la Messa ci ritroviamo per un tè o un caffè.""",
-     """              Im Advent feiern wir Rorate-Messen, frühmorgens vor
-              Sonnenaufgang. Nach der Messe gibt es Tee und Kaffee."""),
-    ('<p class="zornica__zupa">Župa sv. Martina</p>', '<p class="zornica__zupa">Parish of St Martin</p>',
-     '<p class="zornica__zupa">Parrocchia di San Martino</p>', '<p class="zornica__zupa">Pfarrei St. Martin</p>'),
-    ('<p class="zornica__zupa">Župa sv. Agneze</p>', '<p class="zornica__zupa">Parish of St Agnes</p>',
-     '<p class="zornica__zupa">Parrocchia di Sant\'Agnese</p>', '<p class="zornica__zupa">Pfarrei St. Agnes</p>'),
-    ('<p class="zornica__datum">30.11. – 5.12.2026.</p>', '<p class="zornica__datum">30 November – 5 December 2026</p>',
-     '<p class="zornica__datum">30 novembre – 5 dicembre 2026</p>', '<p class="zornica__datum">30. November – 5. Dezember 2026</p>'),
-    ('<p class="zornica__datum">7.12. – 23.12.2026.</p>', '<p class="zornica__datum">7 – 23 December 2026</p>',
-     '<p class="zornica__datum">7 – 23 dicembre 2026</p>', '<p class="zornica__datum">7. – 23. Dezember 2026</p>'),
-    ("s početkom u 6:00 h", "starting at 6:00", "inizio alle ore 6:00", "Beginn um 6:00 Uhr"),
-    ("<strong>Dođite, svi ste pozvani.</strong>", "<strong>Everyone is welcome.</strong>",
-     "<strong>Venite, siete tutti invitati.</strong>", "<strong>Kommen Sie, alle sind herzlich eingeladen.</strong>"),
-    ('alt="Plakat: Mise zornice. Ližnjan, župa sv. Martina, 30.11. – 5.12.2026.; Medulin, župa sv. Agneze, 7.12. – 23.12.2026., starting at 6:00."',
-     None, None, None),  # alt se gradi niže, nakon zamjene sata
-
     # Božić
     ("<h2>Mise u božićno vrijeme</h2>", "<h2>Christmas Masses</h2>", "<h2>Messe nel tempo di Natale</h2>", "<h2>Gottesdienste in der Weihnachtszeit</h2>"),
     ("<p>Raspored svetih misa od Badnje večeri do Nove godine u župnoj crkvi svete Agneze.</p>",
@@ -125,7 +101,7 @@ T = [
     # raspored
     ("<h2>Raspored</h2>", "<h2>Times</h2>", "<h2>Orari</h2>", "<h2>Termine</h2>"),
     ("<h3>Svete mise</h3>", "<h3>Holy Mass</h3>", "<h3>Sante Messe</h3>", "<h3>Heilige Messen</h3>"),
-    ("<dt>Preko tjedna i subotom</dt>", "<dt>Weekdays and Saturdays</dt>", "<dt>Giorni feriali e sabato</dt>", "<dt>Werktags und samstags</dt>"),
+    ("<dt>Od ponedjeljka do petka</dt>", "<dt>Monday to Friday</dt>", "<dt>Dal lunedì al venerdì</dt>", "<dt>Montag bis Freitag</dt>"),
     ("<dt>Nedjeljom</dt>", "<dt>Sundays</dt>", "<dt>Domenica</dt>", "<dt>Sonntags</dt>"),
     ("<dt>Molitva krunice</dt>", "<dt>Rosary</dt>", "<dt>Santo Rosario</dt>", "<dt>Rosenkranz</dt>"),
     ("<dd>svakodnevno prije svete mise</dd>", "<dd>daily before Mass</dd>", "<dd>ogni giorno prima della Messa</dd>", "<dd>täglich vor der Messe</dd>"),
@@ -515,44 +491,33 @@ def izgradi(jezik, idx):
 
     # 1) sati (prije ostalih zamjena)
     s = re.sub(r"(\d{1,2}:\d{2}) h i (\d{1,2}:\d{2}) h", lambda m: J["sati"](m[1], m[2]), s)
-    for a, *prijevodi in T:
-        if a == "s početkom u 6:00 h":
-            s = zamijeni(s, a, prijevodi[idx], jezik)
     s = re.sub(r"(\d{1,2}:\d{2}) h\b", lambda m: J["sat"](m[1]), s)
 
-    # 2) alt plakata zornica
-    alt = re.search(r'alt="Plakat: Mise zornice[^"]*"', s)
-    s = s.replace(alt[0], {
-        "en": 'alt="Poster: Rorate Masses in Ližnjan (30 November – 5 December 2026) and Medulin (7 – 23 December 2026), starting at 6:00"',
-        "it": 'alt="Manifesto: Messe dell\'aurora a Ližnjan (30 novembre – 5 dicembre 2026) e a Medulin (7 – 23 dicembre 2026), inizio alle ore 6:00"',
-        "de": 'alt="Plakat: Rorate-Messen in Ližnjan (30. November – 5. Dezember 2026) und Medulin (7. – 23. Dezember 2026), Beginn um 6:00 Uhr"',
-    }[jezik])
-
-    # 3) datumi božićnih misa: "četvrtak, 24.12.2026."
+    # 2) datumi božićnih misa: "četvrtak, 24.12.2026."
     def datum(m):
         dan, d, mj, g = m[1], int(m[2]), int(m[3]), m[4]
         return J["datum"](J["dani"][DANI.index(dan)], d, MJESECI[jezik][mj], g)
     s = re.sub(r"(" + "|".join(DANI) + r"), (\d{1,2})\.(\d{1,2})\.(\d{4})\.", datum, s)
 
-    # 4) dani i mjesec u rasporedu blagoslova
+    # 3) dani i mjesec u rasporedu blagoslova
     s = re.sub(r'<p class="bl-dan">(\w+)</p>',
                lambda m: f'<p class="bl-dan">{J["dani"][DANI.index(m[1])]}</p>', s)
     s = s.replace('<span class="bl-mj">prosinca</span>', f'<span class="bl-mj">{J["prosinac"]}</span>')
     if jezik != "de":
         s = re.sub(r'<span class="bl-broj">(\d+)\.</span>', r'<span class="bl-broj">\1</span>', s)
 
-    # 5) tekstovi
+    # 4) tekstovi
     for a, *prijevodi in T:
-        if a == "s početkom u 6:00 h" or prijevodi[idx] is None:
+        if prijevodi[idx] is None:
             continue
         s = zamijeni(s, a, prijevodi[idx], jezik)
     s = s.replace('toLocaleDateString("hr-HR"', f'toLocaleDateString("{J["locale"]}"')
 
-    # 6) prekidač jezika: označi trenutni jezik
+    # 5) prekidač jezika: označi trenutni jezik
     s = s.replace(' aria-current="page">HR</a>', ">HR</a>")
     s = s.replace(f'lang="{jezik}">{jezik.upper()}</a>', f'lang="{jezik}" aria-current="page">{jezik.upper()}</a>')
 
-    # 7) poveznice na čitanja i časoslov na jeziku stranice
+    # 6) poveznice na čitanja i časoslov na jeziku stranice
     s = s.replace('id="poveznica-citanja" href="https://hilp.hr/liturgija-dana/"',
                   'id="poveznica-citanja" href="https://www.vaticannews.va/"')
     s = s.replace('id="poveznica-casoslov" href="https://hilp.hr/casoslov/danas/"',
